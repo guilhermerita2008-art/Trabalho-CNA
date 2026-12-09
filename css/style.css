@@ -1,0 +1,224 @@
+/* =====================================================
+   Ritmo Vivo - folha de estilos principal
+   Convenção de classes: BEM (bloco__elemento--modificador)
+   Índice:
+   1. Variáveis  2. Reset/base  3. Layout  4. Cabeçalho/menu
+   5. Hero  6. Componentes (botão, card, capa, tag, tabela)
+   7. Formulário  8. Rodapé  9. Responsivo  10. Acessibilidade
+   ===================================================== */
+
+/* 1. VARIÁVEIS ------------------------------------- */
+:root {
+  --cor-fundo: #1b1030;
+  --cor-superficie: #2a1b47;
+  --cor-superficie-2: #36245a;
+  --cor-texto: #f3eeff;
+  --cor-texto-suave: #c4b8e0;
+  --cor-destaque: #ff5c8a;
+  --cor-apoio: #3ddbc0;
+  --cor-borda: #4a3775;
+
+  --fonte-titulo: "Syne", "Trebuchet MS", sans-serif;
+  --fonte-texto: "Work Sans", "Segoe UI", Arial, sans-serif;
+
+  --espaco-1: 0.5rem;
+  --espaco-2: 1rem;
+  --espaco-3: 1.5rem;
+  --espaco-4: 3rem;
+  --espaco-5: 5rem;
+
+  --raio: 0.75rem;
+  --largura-max: 68rem;
+}
+
+/* 2. RESET / BASE ---------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--fonte-texto);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
+}
+img, svg { max-width: 100%; display: block; }
+a { color: var(--cor-apoio); }
+a:hover { color: var(--cor-destaque); }
+h1, h2, h3 {
+  font-family: var(--fonte-titulo);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+h1 { font-size: clamp(2.4rem, 7vw, 4.6rem); font-weight: 800; }
+h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); margin-bottom: var(--espaco-3); }
+h3 { font-size: 1.25rem; }
+p + p { margin-top: var(--espaco-2); }
+ul[class], ol[class] { list-style: none; padding: 0; }
+
+/* 3. LAYOUT ---------------------------------------- */
+.container { width: min(100% - 2rem, var(--largura-max)); margin-inline: auto; }
+.section { padding-block: var(--espaco-4); }
+.section--alt { background: var(--cor-superficie); }
+.section__intro { color: var(--cor-texto-suave); max-width: 60ch; margin-bottom: var(--espaco-3); }
+.grid { display: grid; gap: var(--espaco-3); }
+.grid--3 { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.grid--2 { grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); }
+
+/* 4. CABEÇALHO E MENU ------------------------------ */
+.site-header {
+  background: var(--cor-fundo);
+  border-bottom: 1px solid var(--cor-borda);
+  position: sticky; top: 0; z-index: 10;
+}
+.site-header__inner {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-block: var(--espaco-2);
+}
+.site-header__logo {
+  font-family: var(--fonte-titulo); font-weight: 800; font-size: 1.5rem;
+  color: var(--cor-texto); text-decoration: none;
+}
+.site-header__logo span { color: var(--cor-destaque); }
+.main-nav__list { display: flex; gap: var(--espaco-1); }
+.main-nav__link {
+  display: block; padding: 0.4rem 0.9rem; border-radius: 2rem;
+  color: var(--cor-texto-suave); text-decoration: none;
+}
+.main-nav__link:hover { color: var(--cor-texto); background: var(--cor-superficie); }
+.main-nav__link[aria-current="page"] { background: var(--cor-destaque); color: #1b1030; font-weight: 600; }
+.nav-toggle {
+  display: none; font: inherit; color: var(--cor-texto);
+  background: var(--cor-superficie); border: 1px solid var(--cor-borda);
+  border-radius: var(--raio); padding: 0.4rem 0.9rem; cursor: pointer;
+}
+
+/* 5. HERO ------------------------------------------ */
+.hero { padding-block: var(--espaco-5); overflow: hidden; }
+.hero__inner {
+  display: grid; gap: var(--espaco-4); align-items: center;
+  grid-template-columns: 1.3fr 1fr;
+}
+.hero__text { color: var(--cor-texto-suave); font-size: 1.2rem; max-width: 46ch; margin-block: var(--espaco-3); }
+.hero__actions { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
+
+/* Disco de vinil feito só com CSS: o elemento de destaque do site */
+.vinyl {
+  aspect-ratio: 1; width: min(100%, 22rem); margin-inline: auto; border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--cor-fundo) 0 4%, var(--cor-destaque) 4.5% 28%, #111 28.5% 30%, transparent 30.5%),
+    repeating-radial-gradient(circle, #15101f 0 3px, #241a38 3px 5px);
+  box-shadow: 0 0 0 6px var(--cor-superficie-2), 0 1.5rem 3rem rgba(0, 0, 0, 0.5);
+  animation: girar 14s linear infinite;
+}
+@keyframes girar { to { transform: rotate(360deg); } }
+
+.page-title { padding-block: var(--espaco-4) var(--espaco-2); }
+.page-title__text { color: var(--cor-texto-suave); max-width: 55ch; margin-top: var(--espaco-2); }
+
+/* 6. COMPONENTES ----------------------------------- */
+.btn {
+  display: inline-block; font: inherit; font-weight: 600; text-decoration: none;
+  padding: 0.7rem 1.5rem; border-radius: 2rem; border: 2px solid transparent; cursor: pointer;
+}
+.btn--primary { background: var(--cor-destaque); color: #1b1030; }
+.btn--primary:hover { background: var(--cor-texto); color: #1b1030; }
+.btn--outline { border-color: var(--cor-apoio); color: var(--cor-apoio); background: transparent; }
+.btn--outline:hover { background: var(--cor-apoio); color: #1b1030; }
+
+.card {
+  background: var(--cor-superficie); border: 1px solid var(--cor-borda);
+  border-radius: var(--raio); overflow: hidden;
+}
+.card__body { padding: var(--espaco-3); }
+.card__title { margin-bottom: 0.25rem; }
+.card__meta { color: var(--cor-texto-suave); font-size: 0.95rem; }
+
+/* Capas de álbum (gradientes, sem imagens externas) */
+.cover { aspect-ratio: 1; display: grid; place-items: center; font-family: var(--fonte-titulo); font-size: 3rem; font-weight: 800; color: rgba(255,255,255,.85); }
+.cover--a { background: linear-gradient(135deg, #ff5c8a, #7a3cff); }
+.cover--b { background: linear-gradient(135deg, #3ddbc0, #1b5cff); }
+.cover--c { background: linear-gradient(135deg, #ffb84d, #ff5c8a); }
+.cover--d { background: linear-gradient(135deg, #7a3cff, #1b1030); }
+.cover--e { background: linear-gradient(135deg, #3ddbc0, #ffb84d); }
+.cover--f { background: linear-gradient(135deg, #ff5c8a, #1b5cff); }
+.cover--round { border-radius: 50%; width: 7rem; margin: var(--espaco-3) auto 0; font-size: 2rem; }
+
+.tag-list { display: flex; flex-wrap: wrap; gap: var(--espaco-1); margin-top: var(--espaco-2); }
+.tag { font-size: 0.85rem; padding: 0.15rem 0.7rem; border-radius: 2rem; background: var(--cor-superficie-2); color: var(--cor-apoio); }
+
+.tracklist { counter-reset: faixa; border-top: 1px solid var(--cor-borda); }
+.tracklist__item {
+  counter-increment: faixa; display: flex; gap: var(--espaco-2); align-items: baseline;
+  padding: 0.8rem 0; border-bottom: 1px solid var(--cor-borda);
+}
+.tracklist__item::before { content: counter(faixa); width: 1.5rem; color: var(--cor-destaque); font-weight: 600; }
+.tracklist__title { flex: 1; }
+.tracklist__artist { color: var(--cor-texto-suave); font-size: 0.95rem; }
+
+.destaque-lateral {
+  background: var(--cor-superficie-2); border-left: 4px solid var(--cor-apoio);
+  border-radius: var(--raio); padding: var(--espaco-3);
+}
+
+.table-wrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; }
+.table__caption { text-align: left; color: var(--cor-texto-suave); padding-bottom: var(--espaco-1); }
+.table th, .table td { padding: 0.8rem 1rem; text-align: left; border-bottom: 1px solid var(--cor-borda); }
+.table thead th { background: var(--cor-superficie); }
+
+/* 7. FORMULÁRIO ------------------------------------ */
+.form { max-width: 36rem; }
+.form__group { border: 0; padding: 0; margin-bottom: var(--espaco-3); }
+.form__label { display: block; font-weight: 600; margin-bottom: 0.3rem; }
+.form__control {
+  width: 100%; font: inherit; color: var(--cor-texto);
+  background: var(--cor-superficie); border: 1px solid var(--cor-borda);
+  border-radius: var(--raio); padding: 0.7rem 0.9rem;
+}
+.form__control:focus { border-color: var(--cor-apoio); }
+.form__feedback { margin-top: var(--espaco-2); color: var(--cor-apoio); font-weight: 600; }
+
+/* 8. RODAPÉ ---------------------------------------- */
+.site-footer { background: var(--cor-superficie); border-top: 1px solid var(--cor-borda); padding-block: var(--espaco-4); color: var(--cor-texto-suave); }
+.site-footer__inner { display: grid; gap: var(--espaco-3); grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+.site-footer__title { color: var(--cor-texto); margin-bottom: var(--espaco-1); }
+.site-footer address { font-style: normal; }
+
+/* 9. RESPONSIVO ------------------------------------ */
+@media (max-width: 48rem) {
+  .hero__inner { grid-template-columns: 1fr; }
+  .vinyl { width: min(70%, 16rem); order: -1; }
+  .nav-toggle { display: block; }
+  .main-nav { position: absolute; inset: 100% 0 auto 0; background: var(--cor-fundo); border-bottom: 1px solid var(--cor-borda); display: none; }
+  .main-nav.is-open { display: block; }
+  .main-nav__list { flex-direction: column; padding: var(--espaco-2); }
+}
+
+/* 10. ACESSIBILIDADE ------------------------------- */
+.skip-link { position: absolute; left: -999px; background: var(--cor-destaque); color: #1b1030; padding: 0.5rem 1rem; z-index: 20; }
+.skip-link:focus { left: 0; }
+:focus-visible { outline: 3px solid var(--cor-apoio); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .vinyl { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* 11. PLAYER E REPERTÓRIO -------------------------- */
+.player { background: var(--cor-superficie); border: 1px solid var(--cor-borda); border-radius: var(--raio); padding: var(--espaco-3); align-self: start; }
+.player__agora { color: var(--cor-apoio); font-weight: 600; margin-bottom: var(--espaco-2); }
+.player__audio { width: 100%; margin-bottom: var(--espaco-2); }
+.player__controles { display: flex; flex-wrap: wrap; gap: var(--espaco-1); margin-bottom: var(--espaco-3); }
+.lista-faixas { list-style: none; padding: 0; border-top: 1px solid var(--cor-borda); }
+.lista-faixas__item { display: flex; justify-content: space-between; align-items: center; gap: var(--espaco-2); padding: 0.6rem 0; border-bottom: 1px solid var(--cor-borda); }
+.lista-faixas__nome { flex: 1; }
+#repertorio .lista-faixas__nome { cursor: pointer; }
+.lista-faixas__item.is-playing { color: var(--cor-destaque); font-weight: 600; }
+.btn--small { padding: 0.3rem 0.9rem; font-size: 0.9rem; }
+.player__quadro { width: 100%; border: 0; border-radius: var(--raio); margin-bottom: var(--espaco-2); background: #000; }
+.tracklist__title { line-height: 1.4; }
+.tracklist__title .tracklist__artist { display: inline-block; margin-top: 0.15rem; }
+.config-github { margin-top: var(--espaco-3); border: 1px solid var(--cor-borda); border-radius: var(--raio); padding: var(--espaco-2) var(--espaco-3); }
+.config-github summary { cursor: pointer; font-weight: 600; }
+.config-github .form { margin-top: var(--espaco-2); }
+.config-github .form__group { margin-bottom: var(--espaco-2); }

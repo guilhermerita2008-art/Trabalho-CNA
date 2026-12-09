@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Descubra artistas, álbuns e gêneros musicais no Ritmo Vivo.">
+  <title>Início | Ritmo Vivo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Work+Sans:wght@400;600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-header__logo" href="index.html">Ritmo<span>Vivo</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <ul class="main-nav__list" id="menu-principal">
+          <li><a class="main-nav__link" href="index.html" aria-current="page">Início</a></li>
+          <li><a class="main-nav__link" href="artistas.html">Artistas</a></li>
+          <li><a class="main-nav__link" href="albuns.html">Álbuns</a></li>
+          <li><a class="main-nav__link" href="generos.html">Gêneros</a></li>
+          <li><a class="main-nav__link" href="repertorio.html">Repertório</a></li>
+          <li><a class="main-nav__link" href="contato.html">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" aria-labelledby="titulo-hero">
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <h1 id="titulo-hero">Toda música começa com um ritmo.</h1>
+          <p class="hero__text">Veja os artistas, as músicas e os álbuns mais ouvidos do Brasil em 2026 e monte seu próprio repertório.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="albuns.html">Ver o top 10</a>
+            <a class="btn btn--outline" href="repertorio.html">Montar repertório</a>
+          </div>
+        </div>
+        <div class="vinyl" role="img" aria-label="Disco de vinil girando"></div>
+      </div>
+    </section>
+
+    <section class="section section--alt" aria-labelledby="titulo-destaques">
+      <div class="container">
+        <h2 id="titulo-destaques">Álbuns mais ouvidos</h2>
+        <div class="grid grid--3">
+          <article class="card"><figure><div class="cover cover--a" aria-hidden="true">M</div><figcaption class="card__body"><h3 class="card__title">1. Manifesto Musical 2, Vol. 1 (Ao Vivo)</h3><p class="card__meta">Henrique &amp; Juliano</p></figcaption></figure></article>
+          <article class="card"><figure><div class="cover cover--b" aria-hidden="true">A</div><figcaption class="card__body"><h3 class="card__title">2. ARIRANG</h3><p class="card__meta">BTS</p></figcaption></figure></article>
+          <article class="card"><figure><div class="cover cover--c" aria-hidden="true">M</div><figcaption class="card__body"><h3 class="card__title">3. MOLHO</h3><p class="card__meta">Grupo Menos É Mais</p></figcaption></figure></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="titulo-playlist">
+      <div class="container grid grid--2">
+        <div>
+          <h2 id="titulo-playlist">Músicas do momento</h2>
+          <ol class="tracklist">
+            <li class="tracklist__item"><span class="tracklist__title">Eu Te Seguro (Ao Vivo)</span><span class="tracklist__artist">Panda</span></li>
+            <li class="tracklist__item"><span class="tracklist__title">Posso Até Não Te Dar Flores</span><span class="tracklist__artist">DJ Japa NK</span></li>
+            <li class="tracklist__item"><span class="tracklist__title">Diário de um Cafajeste</span><span class="tracklist__artist">DJ Oreia</span></li>
+            <li class="tracklist__item"><span class="tracklist__title">Relíquia do 2T</span><span class="tracklist__artist">DJ Gu</span></li>
+            <li class="tracklist__item"><span class="tracklist__title">Carnívoro</span><span class="tracklist__artist">MC Jacaré</span></li>
+          </ol>
+          <p><a href="albuns.html">Ver as 10 músicas</a></p>
+        </div>
+        <aside class="destaque-lateral">
+          <h3>Você sabia?</h3>
+          <p>O disco de vinil de 12 polegadas gira a 33 rotações por minuto e guarda cerca de 20 minutos de música por lado.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <section>
+        <h2 class="site-footer__title">Ritmo Vivo</h2>
+        <p>Um site para descobrir artistas, álbuns e gêneros musicais. Projeto de estudo em HTML e CSS.</p>
+      </section>
+      <section>
+        <h2 class="site-footer__title">Páginas</h2>
+        <ul class="footer-links" style="list-style:none;padding:0">
+          <li><a href="artistas.html">Artistas</a></li>
+          <li><a href="albuns.html">Álbuns</a></li>
+          <li><a href="generos.html">Gêneros</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2 class="site-footer__title">Fale com a gente</h2>
+        <address>
+          <a href="mailto:contato@ritmovivo.example">contato@ritmovivo.example</a><br>
+          Rio de Janeiro, RJ
+        </address>
+        <p><small>&copy; 2026 Ritmo Vivo. Dados: Spotify Wrapped 2026 (Brasil).</small></p>
+      </section>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Conheça gêneros musicais e seus instrumentos.">
+  <title>Gêneros | Ritmo Vivo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Work+Sans:wght@400;600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-header__logo" href="index.html">Ritmo<span>Vivo</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <ul class="main-nav__list" id="menu-principal">
+          <li><a class="main-nav__link" href="index.html">Início</a></li>
+          <li><a class="main-nav__link" href="artistas.html">Artistas</a></li>
+          <li><a class="main-nav__link" href="albuns.html">Álbuns</a></li>
+          <li><a class="main-nav__link" href="generos.html" aria-current="page">Gêneros</a></li>
+          <li><a class="main-nav__link" href="repertorio.html">Repertório</a></li>
+          <li><a class="main-nav__link" href="contato.html">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <header class="page-title container">
+      <h1>Gêneros</h1>
+      <p class="page-title__text">Os estilos que mais aparecem entre os artistas do top 10.</p>
+    </header>
+
+    <div class="container section grid grid--2">
+      <div>
+        <section aria-labelledby="g-funk">
+          <h2 id="g-funk">Funk</h2>
+          <p>Batida marcada, graves fortes e letras curtas. Em 2026 o funk paulista tem cinco nomes entre os dez artistas mais ouvidos do Brasil.</p>
+        </section>
+        <section class="section" aria-labelledby="g-sertanejo">
+          <h2 id="g-sertanejo">Sertanejo</h2>
+          <p>Violão, voz em dupla e muitas gravações ao vivo. Tem quatro artistas no top 10, entre eles Henrique &amp; Juliano e Panda.</p>
+        </section>
+        <section class="section" aria-labelledby="g-pagode">
+          <h2 id="g-pagode">Pagode</h2>
+          <p>Samba de roda moderno, com cavaco, pandeiro e refrões para cantar junto. O Grupo Menos É Mais representa o gênero no top 10.</p>
+        </section>
+        <section class="section" aria-labelledby="g-pop">
+          <h2 id="g-pop">Pop</h2>
+          <p>Melodias fáceis de lembrar e produção cuidadosa. O pop internacional também aparece na lista de álbuns, com o BTS em segundo lugar.</p>
+        </section>
+      </div>
+      <aside class="destaque-lateral" aria-labelledby="dica">
+        <h2 id="dica">Como escolher</h2>
+        <p>Para treinar, escolha funk. Para um fim de semana com os amigos, sertanejo ou pagode. Para descobrir algo novo, comece pelo top 10 de músicas.</p>
+        <p><a class="btn btn--outline" href="artistas.html">Ver artistas</a></p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <section>
+        <h2 class="site-footer__title">Ritmo Vivo</h2>
+        <p>Um site para descobrir artistas, álbuns e gêneros musicais. Projeto de estudo em HTML e CSS.</p>
+      </section>
+      <section>
+        <h2 class="site-footer__title">Páginas</h2>
+        <ul class="footer-links" style="list-style:none;padding:0">
+          <li><a href="artistas.html">Artistas</a></li>
+          <li><a href="albuns.html">Álbuns</a></li>
+          <li><a href="generos.html">Gêneros</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2 class="site-footer__title">Fale com a gente</h2>
+        <address>
+          <a href="mailto:contato@ritmovivo.example">contato@ritmovivo.example</a><br>
+          Rio de Janeiro, RJ
+        </address>
+        <p><small>&copy; 2026 Ritmo Vivo. Dados: Spotify Wrapped 2026 (Brasil).</small></p>
+      </section>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

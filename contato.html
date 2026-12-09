@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Envie sugestões de artistas e álbuns para o Ritmo Vivo.">
+  <title>Contato | Ritmo Vivo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Work+Sans:wght@400;600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-header__logo" href="index.html">Ritmo<span>Vivo</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <ul class="main-nav__list" id="menu-principal">
+          <li><a class="main-nav__link" href="index.html">Início</a></li>
+          <li><a class="main-nav__link" href="artistas.html">Artistas</a></li>
+          <li><a class="main-nav__link" href="albuns.html">Álbuns</a></li>
+          <li><a class="main-nav__link" href="generos.html">Gêneros</a></li>
+          <li><a class="main-nav__link" href="repertorio.html">Repertório</a></li>
+          <li><a class="main-nav__link" href="contato.html" aria-current="page">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <header class="page-title container">
+      <h1>Contato</h1>
+      <p class="page-title__text">Quer sugerir um artista ou álbum? Escreva para a gente.</p>
+    </header>
+
+    <section class="section" aria-label="Formulário de contato">
+      <div class="container">
+        <form class="form" id="form-contato" action="#" method="post">
+          <fieldset class="form__group">
+            <label class="form__label" for="nome">Nome</label>
+            <input class="form__control" type="text" id="nome" name="nome" required autocomplete="name">
+          </fieldset>
+          <fieldset class="form__group">
+            <label class="form__label" for="email">E-mail</label>
+            <input class="form__control" type="email" id="email" name="email" required autocomplete="email">
+          </fieldset>
+          <fieldset class="form__group">
+            <label class="form__label" for="assunto">Assunto</label>
+            <select class="form__control" id="assunto" name="assunto">
+              <option>Sugestão de artista</option>
+              <option>Sugestão de álbum</option>
+              <option>Outro assunto</option>
+            </select>
+          </fieldset>
+          <fieldset class="form__group">
+            <label class="form__label" for="mensagem">Mensagem</label>
+            <textarea class="form__control" id="mensagem" name="mensagem" rows="5" required></textarea>
+          </fieldset>
+          <button class="btn btn--primary" type="submit">Enviar mensagem</button>
+          <p class="form__feedback" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <section>
+        <h2 class="site-footer__title">Ritmo Vivo</h2>
+        <p>Um site para descobrir artistas, álbuns e gêneros musicais. Projeto de estudo em HTML e CSS.</p>
+      </section>
+      <section>
+        <h2 class="site-footer__title">Páginas</h2>
+        <ul class="footer-links" style="list-style:none;padding:0">
+          <li><a href="artistas.html">Artistas</a></li>
+          <li><a href="albuns.html">Álbuns</a></li>
+          <li><a href="generos.html">Gêneros</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2 class="site-footer__title">Fale com a gente</h2>
+        <address>
+          <a href="mailto:contato@ritmovivo.example">contato@ritmovivo.example</a><br>
+          Rio de Janeiro, RJ
+        </address>
+        <p><small>&copy; 2026 Ritmo Vivo. Dados: Spotify Wrapped 2026 (Brasil).</small></p>
+      </section>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
