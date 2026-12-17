@@ -1,13 +1,11 @@
-/* =====================================================
+
    Ritmo Vivo - folha de estilos principal
    Convenção de classes: BEM (bloco__elemento--modificador)
    Índice:
    1. Variáveis  2. Reset/base  3. Layout  4. Cabeçalho/menu
    5. Hero  6. Componentes (botão, card, capa, tag, tabela)
    7. Formulário  8. Rodapé  9. Responsivo  10. Acessibilidade
-   ===================================================== */
 
-/* 1. VARIÁVEIS ------------------------------------- */
 :root {
   --cor-fundo: #1b1030;
   --cor-superficie: #2a1b47;
@@ -31,7 +29,6 @@
   --largura-max: 68rem;
 }
 
-/* 2. RESET / BASE ---------------------------------- */
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
 html { scroll-behavior: smooth; }
@@ -56,7 +53,6 @@ h3 { font-size: 1.25rem; }
 p + p { margin-top: var(--espaco-2); }
 ul[class], ol[class] { list-style: none; padding: 0; }
 
-/* 3. LAYOUT ---------------------------------------- */
 .container { width: min(100% - 2rem, var(--largura-max)); margin-inline: auto; }
 .section { padding-block: var(--espaco-4); }
 .section--alt { background: var(--cor-superficie); }
@@ -65,7 +61,6 @@ ul[class], ol[class] { list-style: none; padding: 0; }
 .grid--3 { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
 .grid--2 { grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); }
 
-/* 4. CABEÇALHO E MENU ------------------------------ */
 .site-header {
   background: var(--cor-fundo);
   border-bottom: 1px solid var(--cor-borda);
@@ -93,7 +88,6 @@ ul[class], ol[class] { list-style: none; padding: 0; }
   border-radius: var(--raio); padding: 0.4rem 0.9rem; cursor: pointer;
 }
 
-/* 5. HERO ------------------------------------------ */
 .hero { padding-block: var(--espaco-5); overflow: hidden; }
 .hero__inner {
   display: grid; gap: var(--espaco-4); align-items: center;
@@ -102,7 +96,6 @@ ul[class], ol[class] { list-style: none; padding: 0; }
 .hero__text { color: var(--cor-texto-suave); font-size: 1.2rem; max-width: 46ch; margin-block: var(--espaco-3); }
 .hero__actions { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
 
-/* Disco de vinil feito só com CSS: o elemento de destaque do site */
 .vinyl {
   aspect-ratio: 1; width: min(100%, 22rem); margin-inline: auto; border-radius: 50%;
   background:
@@ -116,7 +109,6 @@ ul[class], ol[class] { list-style: none; padding: 0; }
 .page-title { padding-block: var(--espaco-4) var(--espaco-2); }
 .page-title__text { color: var(--cor-texto-suave); max-width: 55ch; margin-top: var(--espaco-2); }
 
-/* 6. COMPONENTES ----------------------------------- */
 .btn {
   display: inline-block; font: inherit; font-weight: 600; text-decoration: none;
   padding: 0.7rem 1.5rem; border-radius: 2rem; border: 2px solid transparent; cursor: pointer;
@@ -134,7 +126,6 @@ ul[class], ol[class] { list-style: none; padding: 0; }
 .card__title { margin-bottom: 0.25rem; }
 .card__meta { color: var(--cor-texto-suave); font-size: 0.95rem; }
 
-/* Capas de álbum (gradientes, sem imagens externas) */
 .cover { aspect-ratio: 1; display: grid; place-items: center; font-family: var(--fonte-titulo); font-size: 3rem; font-weight: 800; color: rgba(255,255,255,.85); }
 .cover--a { background: linear-gradient(135deg, #ff5c8a, #7a3cff); }
 .cover--b { background: linear-gradient(135deg, #3ddbc0, #1b5cff); }
@@ -167,7 +158,6 @@ ul[class], ol[class] { list-style: none; padding: 0; }
 .table th, .table td { padding: 0.8rem 1rem; text-align: left; border-bottom: 1px solid var(--cor-borda); }
 .table thead th { background: var(--cor-superficie); }
 
-/* 7. FORMULÁRIO ------------------------------------ */
 .form { max-width: 36rem; }
 .form__group { border: 0; padding: 0; margin-bottom: var(--espaco-3); }
 .form__label { display: block; font-weight: 600; margin-bottom: 0.3rem; }
@@ -179,13 +169,11 @@ ul[class], ol[class] { list-style: none; padding: 0; }
 .form__control:focus { border-color: var(--cor-apoio); }
 .form__feedback { margin-top: var(--espaco-2); color: var(--cor-apoio); font-weight: 600; }
 
-/* 8. RODAPÉ ---------------------------------------- */
 .site-footer { background: var(--cor-superficie); border-top: 1px solid var(--cor-borda); padding-block: var(--espaco-4); color: var(--cor-texto-suave); }
 .site-footer__inner { display: grid; gap: var(--espaco-3); grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
 .site-footer__title { color: var(--cor-texto); margin-bottom: var(--espaco-1); }
 .site-footer address { font-style: normal; }
 
-/* 9. RESPONSIVO ------------------------------------ */
 @media (max-width: 48rem) {
   .hero__inner { grid-template-columns: 1fr; }
   .vinyl { width: min(70%, 16rem); order: -1; }
@@ -195,7 +183,6 @@ ul[class], ol[class] { list-style: none; padding: 0; }
   .main-nav__list { flex-direction: column; padding: var(--espaco-2); }
 }
 
-/* 10. ACESSIBILIDADE ------------------------------- */
 .skip-link { position: absolute; left: -999px; background: var(--cor-destaque); color: #1b1030; padding: 0.5rem 1rem; z-index: 20; }
 .skip-link:focus { left: 0; }
 :focus-visible { outline: 3px solid var(--cor-apoio); outline-offset: 2px; }
@@ -204,7 +191,6 @@ ul[class], ol[class] { list-style: none; padding: 0; }
   html { scroll-behavior: auto; }
 }
 
-/* 11. PLAYER E REPERTÓRIO -------------------------- */
 .player { background: var(--cor-superficie); border: 1px solid var(--cor-borda); border-radius: var(--raio); padding: var(--espaco-3); align-self: start; }
 .player__agora { color: var(--cor-apoio); font-weight: 600; margin-bottom: var(--espaco-2); }
 .player__audio { width: 100%; margin-bottom: var(--espaco-2); }
