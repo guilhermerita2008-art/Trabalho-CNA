@@ -1,6 +1,4 @@
-// Repertório: cole um link e o site busca nome e artista.
-// Aceita YouTube, Spotify e arquivos de áudio (.mp3, .wav, .ogg, .m4a).
-// As músicas fixas ficam em data/musicas.json (o site pode gravar lá via GitHub).
+
 
 const CH_BIBLIOTECA = 'ritmovivo:biblioteca';
 const CH_REPERTORIO = 'ritmovivo:repertorio';
