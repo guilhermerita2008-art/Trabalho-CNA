@@ -33,7 +33,6 @@ let biblioteca = ler(CH_BIBLIOTECA);     // músicas salvas só neste navegador
 let repertorio = ler(CH_REPERTORIO);     // ids na ordem de reprodução
 let atual = -1;                          // posição em "repertorio" que está tocando
 
-/* ---------- armazenamento (navegador) ---------- */
 function ler(chave) {
   try { return JSON.parse(localStorage.getItem(chave)) || []; } catch { return []; }
 }
@@ -48,7 +47,6 @@ function todas() {
 function buscar(id) { return todas().find((m) => m.id === id); }
 function ehFixa(id) { return fixas.some((x) => x.id === id); }
 
-/* ---------- interpretar o link ---------- */
 function embedYoutube(id) {
   return id && /^[\w-]{11}$/.test(id)
     ? { origem: 'youtube', tipo: 'iframe', src: `https://www.youtube.com/embed/${id}?autoplay=1`, altura: 315 }
@@ -75,7 +73,6 @@ function interpretarLink(texto) {
   return null;
 }
 
-/* ---------- buscar nome e artista a partir do link ---------- */
 async function buscarDados(texto) {
   const midia = interpretarLink(texto);
   if (!midia) return null;
@@ -116,7 +113,6 @@ async function preencherCampos() {
   return dados;
 }
 
-/* ---------- listas na tela ---------- */
 function rotulo(m) { return m.artista ? `${m.titulo} - ${m.artista}` : m.titulo; }
 
 function criarItem(texto, botoes) {
@@ -157,7 +153,6 @@ function mostrarRepertorio() {
   el.vazio.hidden = repertorio.length > 0;
 }
 
-/* ---------- ações do player ---------- */
 function parar() {
   el.audio.pause();
   el.audio.removeAttribute('src');
@@ -218,7 +213,6 @@ function tocar(i) {
   mostrarRepertorio();
 }
 
-/* ---------- salvar no GitHub (arquivo data/musicas.json) ---------- */
 function paraBase64(texto) {
   let bin = '';
   new TextEncoder().encode(texto).forEach((b) => { bin += String.fromCharCode(b); });
@@ -263,7 +257,6 @@ async function salvarNoGithub(musica) {
   return true;
 }
 
-/* ---------- eventos ---------- */
 el.link.addEventListener('change', preencherCampos);
 el.link.addEventListener('paste', () => setTimeout(preencherCampos, 0));
 
@@ -340,7 +333,6 @@ document.querySelector('#copiar-codigo').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(el.codigo.value); } catch { document.execCommand('copy'); }
 });
 
-/* ---------- painel do GitHub: só aparece em repertorio.html#admin ---------- */
 const painelAdmin = document.querySelector('#painel-admin');
 function mostrarPainelAdmin() {
   if (!painelAdmin) return;
@@ -350,7 +342,6 @@ function mostrarPainelAdmin() {
 mostrarPainelAdmin();
 window.addEventListener('hashchange', mostrarPainelAdmin);
 
-/* ---------- início ---------- */
 async function iniciar() {
   const cfg = lerObjeto(CH_GITHUB);
   if (cfg && cfg.repo) el.ghRepo.value = cfg.repo;
