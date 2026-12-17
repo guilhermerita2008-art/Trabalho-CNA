@@ -1,4 +1,4 @@
-// Menu responsivo e mensagem do formulário de contato
+
 const botaoMenu = document.querySelector('.nav-toggle');
 const menu = document.querySelector('.main-nav');
 
